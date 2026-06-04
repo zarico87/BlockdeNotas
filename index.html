@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Quehaceres</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📝 Mis Notas!!</h1>
+
+    <form id="formulario">
+
+        <input
+            type="text"
+            id="tarea"
+            placeholder="¡Anotalo para que NO te olvides!"
+        >
+
+        <select id="categoria">
+            <option value="Hogar">🏠 Hogar</option>
+            <option value="Trabajo">💼 Trabajo</option>
+            <option value="Estudio">📚 Estudio</option>
+            <option value="Compras">🛒 Compras</option>
+            <option value="Personal">❤️ Personal</option>
+        </select>
+
+        <button type="submit">
+            Agregar
+        </button>
+
+    </form>
+
+    <div class="estadisticas">
+        <span id="pendientes">Pendientes: 0</span>
+        <span id="completadas">Completadas: 0</span>
+    </div>
+
+    <div id="lista-tareas"></div>
+
+    <button id="borrar-todo" class="btn-borrar">
+        Borrar Todas las Tareas
+    </button>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
