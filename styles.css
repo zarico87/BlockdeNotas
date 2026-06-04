@@ -1,129 +1,610 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+/* ============================================
+   📌 Planifica, Haz, Disfruta
+   Block de Notas Diario — Estilos
+   ============================================ */
+
+/* --- Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* --- Variables de Paleta --- */
+:root {
+    --azul-profundo: #2563EB;
+    --verde-exito: #22C55E;
+    --fondo-general: #F8FAFC;
+    --tarjeta: #FFFFFF;
+    --texto-principal: #1E293B;
+    --verde-suave: #DCFCE7;
+    --coral: #F97316;
+    --amarillo: #FACC15;
+    --gris-borde: #E2E8F0;
+    --azul-hover: #1D4ED8;
+    --verde-hover: #16A34A;
+    --rojo-borrar: #EF4444;
+    --rojo-borrar-hover: #DC2626;
 }
 
-body{
-    background:linear-gradient(135deg,#667eea,#7140a1);
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
+/* --- Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+    border-radius: 0 !important;
 }
 
-.container{
-    background:white;
-    width:100%;
-    max-width:700px;
-    padding:30px;
-    box-shadow:0 10px 30px rgba(0,0,0,.2);
+/* --- Body con tramado de líneas diagonales --- */
+body {
+    background-color: var(--fondo-general);
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='40' x2='40' y2='0' stroke='%232563EB' stroke-width='0.5' opacity='0.07'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--texto-principal);
+    padding-bottom: 40px;
 }
 
-h1{
-    text-align:center;
-    margin-bottom:20px;
-    color:#333;
+/* --- Header --- */
+header {
+    width: 100%;
+    background-color: var(--azul-profundo);
+    padding: 40px 20px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
 }
 
-form{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
+header h1 {
+    color: #FFFFFF;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
 }
 
-input{
-    flex:1;
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:10px;
-    box-shadow:inset 0 2px 5px rgba(0,0,0,.1);
+/* Cursor parpadeante del typewriter */
+.typewriter-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: #FFFFFF;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: cursorBlink 0.7s step-end infinite;
 }
 
-select{
-    padding:12px;
-    border-radius:10px;
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
 }
 
-form button{
-    padding:12px 20px;
-    border:none;
-    border-radius:10px;
-    background:#667eea;
-    color:white;
-    cursor:pointer;
-    box-shadow:0 5px 15px rgba(102,126,234,.3);
-    transition:background .3s ease;
-    
-
+.subtitulo {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.6s ease;
 }
 
-form button:hover{
-    background:#5267d6;
-    transition:background .3s ease;
+.subtitulo.visible {
+    opacity: 1;
 }
 
-.estadisticas{
-    display:flex;
-    justify-content:space-between;
-    margin:20px 0;
-    font-weight:bold;
+.fecha {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.6s ease 0.2s;
 }
 
-.tarea{
-    background:#f5f5f5;
-    padding:15px;
-    margin-bottom:10px;
-    border-radius:10px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+.fecha.visible {
+    opacity: 1;
 }
 
-.tarea.completada{
-    background:#d4edda;
-    text-decoration:line-through;
-    opacity:.7;
+/* Partículas flotantes en el header */
+#particulas-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
 }
 
-.botones{
-    display:flex;
-    gap:10px;
+.particula {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.25);
+    width: 4px;
+    height: 4px;
+    pointer-events: none;
 }
 
-.completar{
-    background:#28a745;
-    color:white;
+/* --- Container Principal --- */
+.container {
+    width: 100%;
+    max-width: 700px;
+    padding: 28px 24px;
+    margin-top: -16px;
+    position: relative;
+    z-index: 5;
 }
 
-.eliminar{
-    background:#dc3545;
-    color:white;
+/* --- Formulario --- */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--tarjeta);
+    padding: 20px;
+    border: 1px solid var(--gris-borde);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
 }
 
-.botones button{
-    border:none;
-    padding:8px 12px;
-    border-radius:8px;
-    cursor:pointer;
-    box-shadow:0 3px 10px rgba(0,0,0,.1);
+input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    border: 2px solid var(--gris-borde);
+    font-size: 0.95rem;
+    color: var(--texto-principal);
+    background: var(--fondo-general);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
 }
 
-.btn-borrar{
-    width:100%;
-    margin-top:20px;
-    padding:12px;
-    border:none;
-    background:#ff4d4d;
-    color:white;
-    border-radius:10px;
-    cursor:pointer;
-    box-shadow:0 5px 15px rgba(255,77,77,.3);
-    transition:background .3s ease; 
+input[type="text"]:focus {
+    border-color: var(--azul-profundo);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-.btn-borrar:hover{
-    background:#e63939;
+input[type="text"]::placeholder {
+    color: #94A3B8;
+}
+
+select {
+    padding: 12px 14px;
+    border: 2px solid var(--gris-borde);
+    background: var(--fondo-general);
+    color: var(--texto-principal);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+select:focus {
+    border-color: var(--azul-profundo);
+}
+
+form button[type="submit"] {
+    padding: 12px 24px;
+    border: none;
+    background: var(--verde-exito);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+
+form button[type="submit"]:hover {
+    background: var(--verde-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+}
+
+form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* --- Estadísticas --- */
+.estadisticas {
+    background: var(--tarjeta);
+    border: 1px solid var(--gris-borde);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.estadisticas-numeros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.estadisticas-numeros span {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#pendientes {
+    color: var(--coral);
+}
+
+#completadas {
+    color: var(--verde-exito);
+}
+
+/* Barra de progreso */
+#barra-progreso {
+    width: 100%;
+    height: 8px;
+    background: var(--gris-borde);
+    overflow: hidden;
+    position: relative;
+}
+
+#progreso-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--azul-profundo);
+    transition: width 0.5s ease;
+}
+
+#progreso-texto {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--azul-profundo);
+    margin-top: 8px;
+}
+
+/* --- Filtros --- */
+.filtros {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border: 1px solid var(--gris-borde);
+    overflow: hidden;
+}
+
+.filtro {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: var(--tarjeta);
+    color: var(--texto-principal);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    border-right: 1px solid var(--gris-borde);
+}
+
+.filtro:last-child {
+    border-right: none;
+}
+
+.filtro:hover {
+    background: var(--fondo-general);
+}
+
+.filtro.activo {
+    background: var(--azul-profundo);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* --- Tarjetas de Tareas --- */
+.tarea {
+    background: var(--tarjeta);
+    padding: 16px 18px;
+    margin-bottom: 8px;
+    border: 1px solid var(--gris-borde);
+    border-left: 4px solid var(--azul-profundo);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, opacity 0.3s ease, background 0.3s ease, box-shadow 0.2s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.tarea.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tarea:hover {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Prioridades — borde izquierdo */
+.tarea.prioridad-alta {
+    border-left-color: var(--coral);
+}
+
+.tarea.prioridad-media {
+    border-left-color: var(--amarillo);
+}
+
+.tarea.prioridad-baja {
+    border-left-color: var(--azul-profundo);
+}
+
+/* Tarea completada */
+.tarea.completada {
+    background: var(--verde-suave);
+    border-left-color: var(--verde-exito) !important;
+}
+
+.tarea.completada .tarea-texto {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Info de tarea */
+.tarea-info {
+    flex: 1;
+    margin-right: 12px;
+}
+
+.tarea-texto {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: var(--texto-principal);
+}
+
+.tarea-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--gris-borde);
+    background: var(--fondo-general);
+    color: var(--texto-principal);
+}
+
+.badge-prioridad-alta {
+    border-color: var(--coral);
+    color: var(--coral);
+    background: #FFF7ED;
+}
+
+.badge-prioridad-media {
+    border-color: var(--amarillo);
+    color: #A16207;
+    background: #FEFCE8;
+}
+
+.badge-prioridad-baja {
+    border-color: var(--azul-profundo);
+    color: var(--azul-profundo);
+    background: #EFF6FF;
+}
+
+/* Botones de tarea */
+.botones {
+    display: flex;
+    gap: 6px;
+}
+
+.botones button {
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.completar {
+    background: var(--verde-exito);
+    color: #FFFFFF;
+}
+
+.completar:hover {
+    background: var(--verde-hover);
+    transform: translateY(-1px);
+}
+
+.eliminar {
+    background: var(--rojo-borrar);
+    color: #FFFFFF;
+}
+
+.eliminar:hover {
+    background: var(--rojo-borrar-hover);
+    transform: translateY(-1px);
+}
+
+/* Highlight flash al agregar */
+.tarea.highlight {
+    background: #DBEAFE;
+}
+
+/* Desintegración al eliminar */
+.tarea.eliminando {
+    transform: scale(0.95) translateX(-30px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- Botón Borrar Todo --- */
+.btn-borrar {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    border: 2px solid var(--rojo-borrar);
+    background: transparent;
+    color: var(--rojo-borrar);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-borrar:hover {
+    background: var(--rojo-borrar);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* --- Mensaje motivacional --- */
+.mensaje-motivacional {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--verde-suave);
+    border: 1px solid #BBF7D0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--verde-hover);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.mensaje-motivacional.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mensaje-vacio {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--tarjeta);
+    border: 2px dashed var(--gris-borde);
+    font-size: 1rem;
+    color: #94A3B8;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.mensaje-vacio.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Shake Animation --- */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 50%, 90% { transform: translateX(-5px); }
+    30%, 70% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s ease;
+    border-color: var(--coral) !important;
+}
+
+/* --- Confetti particle --- */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* --- Pulso en barra de progreso --- */
+@keyframes pulsoBarra {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(1.4); }
+    100% { transform: scaleY(1); }
+}
+
+.pulso-barra {
+    animation: pulsoBarra 0.4s ease;
+}
+
+/* --- Prefers Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+    .tarea,
+    .subtitulo,
+    .fecha,
+    .mensaje-motivacional,
+    .mensaje-vacio {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .particula {
+        display: none !important;
+    }
+
+    .typewriter-cursor {
+        animation: none !important;
+    }
+
+    #progreso-fill {
+        transition: none !important;
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    header {
+        padding: 28px 16px 24px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    form {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    input[type="text"] {
+        min-width: 100%;
+    }
+
+    .tarea {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .botones {
+        width: 100%;
+    }
+
+    .botones button {
+        flex: 1;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .filtro {
+        border-right: none;
+        border-bottom: 1px solid var(--gris-borde);
+    }
+
+    .filtro:last-child {
+        border-bottom: none;
+    }
 }

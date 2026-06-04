@@ -3,21 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis Quehaceres</title>
+    <meta name="description" content="Planifica, Haz, Disfruta — Organiza tu día con este block de notas diario. Gestiona tareas por categoría y prioridad.">
+    <title>📌 Planifica, Haz, Disfruta</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="container">
+<header id="header-principal">
+    <div id="particulas-container"></div>
+    <h1 id="titulo-principal"></h1>
+    <p class="subtitulo" id="subtitulo">Organiza tu día. Reduce el estrés. Disfruta tus logros.</p>
+    <p class="fecha" id="fecha-actual"></p>
+</header>
 
-    <h1>📝 Mis Notas!!</h1>
+<div class="container">
 
     <form id="formulario">
 
         <input
             type="text"
             id="tarea"
-            placeholder="¡Anotalo para que NO te olvides!"
+            placeholder="¿Qué necesitas hacer hoy?"
+            autocomplete="off"
         >
 
         <select id="categoria">
@@ -28,21 +35,37 @@
             <option value="Personal">❤️ Personal</option>
         </select>
 
-        <button type="submit">
-            Agregar
-        </button>
+        <select id="prioridad">
+            <option value="baja">🔵 Baja</option>
+            <option value="media">🟡 Media</option>
+            <option value="alta">🔴 Alta</option>
+        </select>
+
+        <button type="submit" id="btn-agregar">+ Agregar tarea</button>
 
     </form>
 
-    <div class="estadisticas">
-        <span id="pendientes">Pendientes: 0</span>
-        <span id="completadas">Completadas: 0</span>
+    <div class="estadisticas" id="estadisticas">
+        <div class="estadisticas-numeros">
+            <span id="pendientes">⏳ Pendientes: 0</span>
+            <span id="completadas">✅ Completadas: 0</span>
+        </div>
+        <div id="barra-progreso">
+            <div id="progreso-fill"></div>
+        </div>
+        <div id="progreso-texto">0% completado</div>
+    </div>
+
+    <div class="filtros" id="filtros">
+        <button class="filtro activo" data-filtro="todas" id="filtro-todas">📋 Todas</button>
+        <button class="filtro" data-filtro="pendientes" id="filtro-pendientes">⏳ Pendientes</button>
+        <button class="filtro" data-filtro="completadas" id="filtro-completadas">✅ Completadas</button>
     </div>
 
     <div id="lista-tareas"></div>
 
     <button id="borrar-todo" class="btn-borrar">
-        Borrar Todas las Tareas
+        🗑️ Borrar Todas las Tareas
     </button>
 
 </div>
